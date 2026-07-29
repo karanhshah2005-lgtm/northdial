@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northdial — Cold calling, sold by the conversation</title>
+<meta name="description" content="Done-for-you B2B cold calling by one accountable human — no call center, no AI voice. Real conversations with decision-makers, logged and recorded the same day.">
+<meta property="og:title" content="Northdial — Cold calling, sold by the conversation">
+<meta property="og:description" content="I open the conversations. You close the deals. One human, your name on the call, every conversation logged and recorded same-day.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230B0F14'/><text x='50' y='68' font-size='58' text-anchor='middle'>📞</text></svg>">
+</head>
+<body>
+<style>
+  :root {
+    --bg: #0B0F14;
+    --surface: #111821;
+    --surface-2: #0E141B;
+    --line: #1E2833;
+    --line-soft: #182129;
+    --text: #F1F5F6;
+    --body: #AAB6C0;
+    --muted: #7B8A96;
+    --accent: #3BE8A4;
+    --accent-glow: rgba(59, 232, 164, 0.07);
+    --r: 6px;
+    --gap-block: 34px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  html, body { overflow-x: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .glow {
+    background:
+      radial-gradient(900px 480px at 50% -10%, rgba(59,232,164,0.055), transparent 65%),
+      radial-gradient(700px 400px at 90% 8%, rgba(59,232,164,0.03), transparent 60%),
+      var(--bg);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; border-top: 1px solid var(--line-soft); scroll-margin-top: 64px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px;
+  }
+
+  /* ---------- type ---------- */
+  h1, h2, h3 { color: var(--text); margin: 0; }
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(26px, 7.4vw, 54px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 400px) { h1 br { display: none; } h1 { line-height: 1.12; } }
+  h1 .turn { color: var(--accent); }
+  h2 {
+    font-family: var(--mono);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  h3 { font-size: 16px; font-weight: 600; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  #top .eyebrow { color: var(--accent); }
+  .sub { max-width: 620px; }
+  .sub b { color: var(--text); }
+  .section-sub { color: var(--muted); max-width: 640px; margin-top: 10px; }
+
+  /* ---------- nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 15, 20, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-in { display: flex; align-items: center; gap: 22px; height: 60px; }
+  .logo {
+    font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.06em;
+    color: var(--text); text-transform: uppercase; text-decoration: none; flex: 0 0 auto;
+  }
+  .logo:hover { text-decoration: none; }
+  .logo .cursor {
+    display: inline-block; width: 0.55em; height: 1em; margin-left: 2px;
+    background: var(--accent); vertical-align: text-bottom;
+    animation: blink 1.15s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nav-links { display: flex; gap: 18px; margin-left: auto; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+    color: var(--muted); text-transform: uppercase; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-in > .btn { flex: 0 0 auto; }
+  @media (max-width: 860px) {
+    .nav-in { gap: 14px; }
+    .nav-links { margin-left: 0; overflow-x: auto; flex: 1 1 auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border-radius: var(--r);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #06281B; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .btn-small { padding: 9px 16px; font-size: 12px; }
+  .cta-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* ---------- hero ---------- */
+  .hero { border-top: none; padding: 84px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero p.sub { margin: 22px 0 26px; }
+  .hero .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .term-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: 0 0 auto; }
+  .term-body { padding: 16px 18px 18px; line-height: 1.9; }
+  .term-body > div { display: grid; grid-template-columns: 9ch 1fr; column-gap: 10px; align-items: start; }
+  .term-body .k { color: var(--muted); }
+  .term-body .v { color: var(--text); }
+  .term-body .ok { color: var(--accent); font-weight: 700; }
+  .term-note {
+    padding: 10px 18px; border-top: 1px dashed var(--line);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.05em;
+  }
+  @media (max-width: 420px) { .term { font-size: 11.5px; } .term-body { padding: 14px; } }
+
+  /* ---------- proof band ---------- */
+  .band { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: var(--gap-block); }
+  @media (max-width: 820px) { .band { grid-template-columns: 1fr; } }
+  .band > div { padding: 26px 26px 24px; background: var(--surface-2); }
+  .band > div + div { border-left: 1px solid var(--line); }
+  @media (max-width: 820px) { .band > div + div { border-left: none; border-top: 1px solid var(--line); } }
+  .band .num {
+    font-family: var(--mono); font-size: clamp(26px, 3.4vw, 38px); font-weight: 700;
+    color: var(--accent); letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .band .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .band .why { font-size: 14px; margin-top: 10px; color: var(--body); }
+  .band-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; max-width: 760px; }
+  .band-note b { color: var(--body); }
+
+  /* ---------- commitments (ruled columns) ---------- */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: var(--gap-block); }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } }
+  .grid-4 > div { border-top: 2px solid var(--line); padding-top: 16px; }
+  .grid-4 .t { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.03em; }
+  .grid-4 .d { font-size: 14px; color: var(--body); margin-top: 8px; }
+
+  /* ---------- counts (hairline lists) ---------- */
+  .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: var(--gap-block); }
+  @media (max-width: 820px) { .counts { grid-template-columns: 1fr; } }
+  .count-col h3 { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .count-col.yes h3 { color: var(--accent); }
+  .count-col.no h3 { color: var(--muted); }
+  .count-col ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .count-col li { padding: 10px 0 10px 26px; position: relative; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .count-col li b { color: var(--text); font-weight: 600; }
+  .count-col li::before { font-family: var(--mono); position: absolute; left: 0; top: 9px; }
+  .count-col.yes li::before { content: "✓" / ""; color: var(--body); }
+  .count-col.no li::before { content: "✕" / ""; color: var(--muted); }
+  .fit-grid .count-col li::before { content: none; }
+  .fit-grid .count-col li { padding-left: 0; }
+  .dispute {
+    margin-top: 22px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: var(--r); padding: 18px 22px; background: var(--accent-glow);
+    max-width: 760px;
+  }
+  .dispute b { color: var(--text); }
+
+  /* ---------- calculator ---------- */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: var(--gap-block); }
+  @media (max-width: 820px) { .calc { grid-template-columns: 1fr; } }
+  .panel { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); padding: 24px 26px; }
+  .panel h3 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 18px; font-weight: 600; }
+  .ctl { margin-bottom: 18px; }
+  .ctl label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--body); margin-bottom: 7px; }
+  .ctl label output { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .out-rows { font-family: var(--mono); font-size: 14px; }
+  .out-rows .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+  .out-rows .row:first-child { border-top: none; }
+  .out-rows .row span:last-child { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .out-rows .row.hot span:last-child { color: var(--accent); }
+  .verdict { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px; }
+  .verdict b { color: var(--text); }
+  .disclaimer {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: var(--r); padding: 12px 16px;
+    margin-top: 18px; max-width: 760px;
+  }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: var(--gap-block); }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+  .step { border-top: 2px solid var(--line); padding-top: 16px; }
+  .step .n { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+  .step h3 { margin: 8px 0 6px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .step p { font-size: 14px; color: var(--body); margin: 0; }
+
+  /* ---------- about ---------- */
+  .about { border-top: 2px solid var(--line); padding-top: 24px; margin-top: var(--gap-block); }
+  .about p { max-width: 680px; margin: 0 0 14px; }
+  .about p b { color: var(--text); }
+  .about .signoff { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* ---------- pricing ---------- */
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: var(--gap-block); max-width: 880px; }
+  @media (max-width: 820px) { .prices { grid-template-columns: 1fr; } }
+  .price { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); padding: 28px; position: relative; }
+  .price.featured { border-color: var(--accent); }
+  .price .badge {
+    position: absolute; top: -11px; left: 24px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    background: var(--accent); color: #06281B; padding: 3px 10px; border-radius: 3px; text-transform: uppercase;
+  }
+  .price .tier { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .price .amount { font-family: var(--mono); font-size: 40px; font-weight: 700; color: var(--text); margin: 10px 0 2px; letter-spacing: -0.02em; }
+  .price .per { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .price ul { list-style: none; margin: 18px 0 22px; padding: 0; }
+  .price li { padding: 8px 0 8px 24px; position: relative; font-size: 14px; border-top: 1px solid var(--line-soft); }
+  .price li::before { content: "→" / ""; font-family: var(--mono); position: absolute; left: 0; color: var(--muted); }
+
+  /* ---------- fit ---------- */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: var(--gap-block); }
+  @media (max-width: 820px) { .fit-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 760px; margin-top: var(--gap-block); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; padding: 18px 30px 18px 0; list-style: none; position: relative;
+    font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+" / ""; font-family: var(--mono); position: absolute; right: 4px; top: 16px; color: var(--muted); font-size: 18px; }
+  .faq details[open] summary::after { content: "−" / ""; }
+  .faq .a { padding: 0 0 20px; max-width: 660px; }
+
+  /* ---------- final ---------- */
+  .final { text-align: center; padding: 96px 0; }
+  .final .section-sub { margin: 14px auto 0; max-width: 520px; }
+  .final .btns { justify-content: center; display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+
+  footer {
+    border-top: 1px solid var(--line-soft);
+    padding: 34px 0 44px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: baseline; justify-content: space-between; }
+  .foot .wordmark { color: var(--text); font-weight: 700; letter-spacing: 0.06em; }
+</style>
+
+<div class="glow">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Northdial<span class="cursor" aria-hidden="true"></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#bar">The bar</a>
+      <a href="#counts">What counts</a>
+      <a href="#math">The math</a>
+      <a href="#how">How</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#book">Book a fit call</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">B2B cold calling · sold by the conversation</p>
+      <h1>I open<br>the conversations.<br><span class="turn">You close<br>the deals.</span></h1>
+      <p class="sub">Hand me your list and your pitch. I get on the phones — myself, no call center, no AI voice — and hand back real conversations with decision-makers, logged and recorded the same day. <b>You pay for conversations. Not dials. Not hours.</b></p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#book">Book a fit call →</a>
+        <a class="btn btn-ghost" href="#counts">What counts as a conversation?</a>
+      </div>
+      <p class="cta-note">20 minutes. No deck. If it's not a fit, I'll tell you on the call.</p>
+    </div>
+    <div class="term" role="group" aria-label="Sample conversation log entry — illustrative format, not a real client">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>sample — illustrative format · not a real client</div>
+      <div class="term-body">
+        <div><span class="k">contact</span> <span class="v">VP Operations · your ICP</span></div>
+        <div><span class="k">duration</span> <span class="v">4:12 of real back-and-forth</span></div>
+        <div><span class="k">outcome</span> <span class="ok">✓ MEETING SCHEDULED</span></div>
+        <div><span class="k">recording</span> <span class="v">attached · yours to keep</span></div>
+        <div><span class="k">notes</span> <span class="v">budget cycle Q4 · invite sent</span></div>
+        <div><span class="k">billable</span> <span class="ok">counts — see the definition</span></div>
+      </div>
+      <div class="term-note">This is the format every conversation will ship in. No client data appears on this page.</div>
+    </div>
+  </div>
+</section>
+
+<section id="track">
+  <div class="wrap">
+    <p class="eyebrow">Who's dialing</p>
+    <h2>The phone is a skill. Here's the receipt.</h2>
+    <div class="band">
+      <div>
+        <div class="num">#1</div>
+        <div class="lbl">Cold-call competition</div>
+        <p class="why">I placed first in a company-wide cold-calling competition at a Fortune-500 software company — the whole sales floor, one bracket, judged on live calls, not dial counts.</p>
+      </div>
+      <div>
+        <div class="num">12 MO</div>
+        <div class="lbl">Opener → team lead</div>
+        <p class="why">I was promoted from the phones to leading the people on them inside a year — coached, ramped, and measured on exactly this craft.</p>
+      </div>
+    </div>
+    <p class="band-note"><b>Northdial is new — these are my numbers, not client results.</b> No case studies or testimonials yet; I'd rather tell you that than let a layout imply otherwise. The pilot is how we both find out.</p>
+    <p class="band-note">I also run a GTM community in Ottawa, teaching outbound workflows to founders and sales teams. Receipts for every line above — plus references from people who've managed me — shared on the fit call.</p>
+  </div>
+</section>
+
+<section id="bar">
+  <div class="wrap">
+    <p class="eyebrow">The bar</p>
+    <h2>What I hold myself to on every engagement</h2>
+    <div class="grid-4">
+      <div><div class="t">Live in 5 days</div><div class="d">Campaign dialing within five business days of the pilot starting.</div></div>
+      <div><div class="t">Same-day logs</div><div class="d">Every conversation logged and its recording delivered the same day it happens.</div></div>
+      <div><div class="t">Weekly readout</div><div class="d">A written keep / kill / scale readout every week. No ghosting, no vibes.</div></div>
+      <div><div class="t">Verified unit</div><div class="d">Every conversation on the count checked against the public definition below.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="counts">
+  <div class="wrap">
+    <p class="eyebrow">The unit</p>
+    <h2>What counts as a conversation — and what doesn't</h2>
+    <p class="section-sub">The pilot is a flat fee — the definition below is how we both judge what it bought. On the retainer, the fee is scoped to a monthly conversation target, and every conversation on the count is checkable against this definition.</p>
+    <div class="counts">
+      <div class="count-col yes">
+        <h3><span aria-hidden="true">✓</span> Counts</h3>
+        <ul>
+          <li><b>Right person, real exchange</b> — a decision-maker or named influencer in your ICP, with genuine back-and-forth.</li>
+          <li><b>Meeting scheduled</b> — calendar invite sent and accepted.</li>
+          <li><b>Activated lead</b> — they asked for materials, a follow-up, or a specific next step.</li>
+          <li><b>A real no</b> — the right person heard the pitch and declined, with the reason logged. A clean no is worth paying for.</li>
+          <li><b>Referred onward</b> — the right person pointed me to the actual owner of the problem, by name.</li>
+          <li><b>Rescheduled meeting</b> — a booked meeting they moved, not one that vanished.</li>
+        </ul>
+      </div>
+      <div class="count-col no">
+        <h3><span aria-hidden="true">✕</span> Doesn't count</h3>
+        <ul>
+          <li><b>Gatekeeper only</b> — never reached someone who could say yes.</li>
+          <li><b>Voicemail</b> — no matter how good the voicemail was.</li>
+          <li><b>Wrong person</b> — outside the ICP we agreed on. My targeting error, my cost.</li>
+          <li><b>Cut short</b> — picked up and bailed before the pitch could land.</li>
+          <li><b>Bad line</b> — call quality made a real exchange impossible.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dispute">
+      <b>The dispute clause:</b> calls are recorded and archived wherever law and disclosure allow — and where a prospect declines recording, the log still ships with notes and the recording is marked unavailable. If you think a conversation shouldn't count, flag it. We listen together, and <b>disputed conversations come off the monthly count</b> — shortfalls adjust the next month, not the argument. That clause exists so the unit stays honest.
+    </div>
+  </div>
+</section>
+
+<section id="math">
+  <div class="wrap">
+    <p class="eyebrow">The math</p>
+    <h2>Run your numbers before you spend them</h2>
+    <p class="section-sub">Drag the sliders. The funnel recomputes with your assumptions, not mine.</p>
+    <div class="calc">
+      <div class="panel">
+        <h3>Your assumptions</h3>
+        <div class="ctl">
+          <label for="c-dials">Dials per week <output id="o-dials" aria-hidden="true">400</output></label>
+          <input type="range" id="c-dials" min="100" max="800" step="25" value="400">
+        </div>
+        <div class="ctl">
+          <label for="c-connect">Dial → pickup <output id="o-connect" aria-hidden="true">8%</output></label>
+          <input type="range" id="c-connect" min="2" max="20" step="1" value="8">
+        </div>
+        <div class="ctl">
+          <label for="c-conv">Pickup → real conversation <output id="o-conv" aria-hidden="true">35%</output></label>
+          <input type="range" id="c-conv" min="10" max="70" step="5" value="35">
+        </div>
+        <div class="ctl">
+          <label for="c-meet">Conversation → meeting <output id="o-meet" aria-hidden="true">25%</output></label>
+          <input type="range" id="c-meet" min="5" max="50" step="5" value="25">
+        </div>
+        <div class="ctl">
+          <label for="c-close">Your close rate <output id="o-close" aria-hidden="true">20%</output></label>
+          <input type="range" id="c-close" min="5" max="50" step="5" value="20">
+        </div>
+        <div class="ctl" style="margin-bottom:0">
+          <label for="c-acv">Your average deal size <output id="o-acv" aria-hidden="true">$25,000</output></label>
+          <input type="range" id="c-acv" min="10000" max="100000" step="5000" value="25000">
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Projected monthly funnel</h3>
+        <div class="out-rows">
+          <div class="row"><span>Dials</span><span id="r-dials">1,733</span></div>
+          <div class="row"><span>Pickups</span><span id="r-pickups">139</span></div>
+          <div class="row hot"><span>Real conversations</span><span id="r-convs">49</span></div>
+          <div class="row"><span>Meetings booked</span><span id="r-meets">12</span></div>
+          <div class="row"><span>Deals (at your close rate)</span><span id="r-deals">2.4</span></div>
+          <div class="row"><span>Closed-won / month</span><span id="r-won">$60,000</span></div>
+          <div class="row hot"><span>Pipeline created (meetings × deal size)</span><span id="r-pipe">$300,000</span></div>
+        </div>
+        <p class="verdict" id="r-verdict">At these assumptions, a month of calling produces <b>49 real conversations</b> and about <b>$300,000</b> in pipeline created. If the math doesn't work for your deal size, that's worth knowing before you spend anything — <b>that's the point of the pilot.</b></p>
+      </div>
+    </div>
+    <p class="disclaimer">Nothing here is a promise. Every list, offer, and market performs differently — these are ranges to reason with, not results to expect. The defaults are placeholder numbers, not benchmarks: I have no client data yet and won't pretend otherwise. Put your own numbers in — that's the only version worth reading. Pipeline created is the optimistic ceiling; closed-won at your close rate is the row above it.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">The process</p>
+    <h2>Four steps. Live inside a week.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">[01]</div>
+        <h3>Bring your list</h3>
+        <p>Your ICP and your pitch. No list yet? We scope list-building into the pilot on the fit call.</p>
+      </div>
+      <div class="step">
+        <div class="n">[02]</div>
+        <h3>I write the opener</h3>
+        <p>Your value prop becomes a call line built for the first ten seconds. You approve every word before I dial.</p>
+      </div>
+      <div class="step">
+        <div class="n">[03]</div>
+        <h3>Dialing goes live</h3>
+        <p>Within five business days. One trained human, calling in your name — no parallel dialer, no AI voice.</p>
+      </div>
+      <div class="step">
+        <div class="n">[04]</div>
+        <h3>Conversations land</h3>
+        <p>Same-day log and recording for every one. Weekly readout: keep, kill, or scale — decided by the numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Hi, I'm Jan. I make every call myself.</h2>
+    <div class="about">
+      <p>I'm an engineer by degree and an opener by trade. I've spent my sales career doing exactly one job at the highest level I could find it: getting decision-makers who've never heard of a company into real conversations about it — in-house at a Fortune-500 software company, where I went from making the calls to leading the team that makes them, and <b>won a company-wide cold-calling competition, judged on live calls</b>.</p>
+      <p>Northdial exists because most founders don't need an agency, five SDRs, or an AI that burns their market. They need a few hundred good dials a week from someone who treats the phone as a craft — and a log they can check.</p>
+      <p>Before sales, I coached Brazilian jiu-jitsu. Same discipline: <b>show up, drill the fundamentals, stay calm in bad positions.</b> That's what your pipeline gets.</p>
+      <p class="signoff">No call center. No offshore handoff. No AI voice. If your market hears a phone ring, it's me. I run a small number of engagements at a time — a hard limit, not a scarcity tactic. If I can't give your list the hours it needs, I'll say so on the fit call.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Start small. Scale on evidence.</h2>
+    <div class="prices">
+      <div class="price featured">
+        <div class="badge">Start here</div>
+        <div class="tier">The Pilot</div>
+        <div class="amount">$1,500</div>
+        <div class="per">two weeks · one-time · no contracts</div>
+        <ul>
+          <li>A scoped block of calling into your list, live within 5 business days</li>
+          <li>A flat fee, not a per-conversation bill — the pilot is how we find out what a conversation on your list actually costs</li>
+          <li>Every conversation logged, recorded, and delivered same-day</li>
+          <li>Weekly written readout: what's working, what isn't, what I'd change</li>
+          <li>The process is guaranteed: the contracted dial volume — set with you on the fit call and written into the scope — plus same-day logs and the readout, or the pilot is free</li>
+          <li>Everything exported to a folder you own. Yours forever, even if we stop here.</li>
+        </ul>
+        <a class="btn btn-primary" href="#book">Book a fit call →</a>
+      </div>
+      <div class="price">
+        <div class="tier">The Retainer</div>
+        <div class="amount">Flat monthly</div>
+        <div class="per">scoped to a conversation target · cancel anytime</div>
+        <ul>
+          <li>Priced after the pilot proves the math on your list — from your data, not a rate card</li>
+          <li>A monthly conversation target, verified against the public definition</li>
+          <li>Disputed conversations come off the count — shortfalls adjust the next month, not the argument</li>
+          <li>Same rules: one human, your name, same-day logs, weekly readout</li>
+        </ul>
+        <a class="btn btn-ghost" href="#book">Talk it through →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <p class="eyebrow">Fit</p>
+    <h2>Who this is for — and who should skip it</h2>
+    <div class="fit-grid">
+      <div class="count-col yes">
+        <h3>You're a fit if</h3>
+        <ul>
+          <li>You sell B2B with a deal size of <b>$10K+</b> — run the numbers above; below that, one person's call volume usually can't cover its own cost.</li>
+          <li>You're founder-led, or about to make your first sales hire, and need signal before headcount.</li>
+          <li>You have a list, or at least a crisp picture of who buys and why.</li>
+          <li>You want to hear your market's actual objections, in its actual words, on tape.</li>
+        </ul>
+      </div>
+      <div class="count-col no">
+        <h3>Skip me if</h3>
+        <ul>
+          <li>You sell B2C, or your deal size is under $10K — I'll tell you the same thing on the call.</li>
+          <li>You need five SDRs of volume. I'm one person; that's the feature, not the fine print.</li>
+          <li>You want an AI SDR. Plenty of tools will sell you that. I'm the opposite bet.</li>
+          <li>You want a guarantee of booked meetings before anyone has dialed your list. Nobody honest can sell you that.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>The questions you're already thinking</h2>
+    <div class="faq">
+      <details>
+        <summary>Do you really make the calls yourself?</summary>
+        <div class="a">Yes. There's no call center, no offshore handoff, no AI voice, no subcontractors. The unit you're buying is a real conversation — and I'm the one having it.</div>
+      </details>
+      <details>
+        <summary>What exactly am I paying for?</summary>
+        <div class="a">The pilot is a flat fee for a scoped block of calling — its job is to price a conversation on your list with real data. The retainer is scoped to a monthly conversation target, verified against the public definition above. Dials, voicemails, and gatekeepers are the cost of getting there; they're my problem, not your invoice.</div>
+      </details>
+      <details>
+        <summary>Do I bring the list?</summary>
+        <div class="a">Ideally, yes — your list plus your pitch is the fastest path to live dials. If you don't have one, we scope list-building into the pilot using the same tooling I teach in GTM workshops.</div>
+      </details>
+      <details>
+        <summary>How fast do calls start?</summary>
+        <div class="a">Within five business days of the pilot starting: day one is the brief, then I write the opener, you approve it, and dialing goes live.</div>
+      </details>
+      <details>
+        <summary>What's actually guaranteed?</summary>
+        <div class="a">The process: the contracted dial volume made, same-day logs and recordings, a weekly readout — or the pilot is free. Conversations and meetings are the likely result, but they depend on your list and your offer, so I don't sell guarantees on them. Anyone who does is guessing with your money.</div>
+      </details>
+      <details>
+        <summary>Why not an agency — or an AI SDR?</summary>
+        <div class="a">Agencies sell activity: dials made, hours logged, a deck about it monthly. AI voices dial fast and burn your market faster — a bad first impression at scale is still a bad first impression. One accountable human, calling carefully in your name, is the version of outbound your market doesn't punish you for.</div>
+      </details>
+      <details>
+        <summary>Can we just talk first?</summary>
+        <div class="a">That's the whole point of the fit call — twenty minutes, no deck, and if I don't think cold calling works for your offer, I'll say so and save us both the pilot.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="book">
+  <div class="wrap">
+    <p class="eyebrow">Let's begin</p>
+    <h2>Ready to hear your market talk back?</h2>
+    <p class="section-sub">Twenty minutes. Bring your offer and your ICP. You'll leave with a straight answer either way.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:hello@northdial.co?subject=Fit%20call">Book a fit call →</a>
+    </div>
+    <p class="cta-note">Launch preview — the calendar link and inbox go live with the domain.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="wordmark">NORTHDIAL</span>
+    <span>Cold calling, sold by the conversation.</span>
+    <span>Ottawa, Canada · hello@northdial.co</span>
+    <span>© 2026 Northdial</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmtInt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var fmtMoney = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+
+  function recalc() {
+    var dialsWk = +$("c-dials").value;
+    var connect = +$("c-connect").value / 100;
+    var conv = +$("c-conv").value / 100;
+    var meet = +$("c-meet").value / 100;
+    var close = +$("c-close").value / 100;
+    var acv = +$("c-acv").value;
+
+    $("o-dials").textContent = fmtInt(dialsWk);
+    $("o-connect").textContent = Math.round(connect * 100) + "%";
+    $("o-conv").textContent = Math.round(conv * 100) + "%";
+    $("o-meet").textContent = Math.round(meet * 100) + "%";
+    $("o-close").textContent = Math.round(close * 100) + "%";
+    $("o-acv").textContent = fmtMoney(acv);
+
+    $("c-dials").setAttribute("aria-valuetext", fmtInt(dialsWk) + " dials per week");
+    $("c-connect").setAttribute("aria-valuetext", Math.round(connect * 100) + " percent");
+    $("c-conv").setAttribute("aria-valuetext", Math.round(conv * 100) + " percent");
+    $("c-meet").setAttribute("aria-valuetext", Math.round(meet * 100) + " percent");
+    $("c-close").setAttribute("aria-valuetext", Math.round(close * 100) + " percent");
+    $("c-acv").setAttribute("aria-valuetext", fmtMoney(acv));
+
+    var dialsMo = Math.round(dialsWk * 52 / 12);
+    var pickups = Math.round(dialsMo * connect);
+    var convs = Math.round(pickups * conv);
+    var meets = Math.round(convs * meet);
+    var deals = meets * close;
+    var won = deals * acv;
+    var pipe = meets * acv;
+
+    $("r-dials").textContent = fmtInt(dialsMo);
+    $("r-pickups").textContent = fmtInt(pickups);
+    $("r-convs").textContent = fmtInt(convs);
+    $("r-meets").textContent = fmtInt(meets);
+    $("r-deals").textContent = deals.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $("r-won").textContent = fmtMoney(won);
+    $("r-pipe").textContent = fmtMoney(pipe);
+
+    var pipeAbout = "$" + (Math.round(pipe / 1000) * 1000).toLocaleString("en-US");
+    $("r-verdict").innerHTML =
+      "At these assumptions, a month of calling produces <b>" + fmtInt(convs) +
+      " real conversations</b> and about <b>" + pipeAbout +
+      "</b> in pipeline created. If the math doesn't work for your deal size, that's worth knowing before you spend anything — <b>that's the point of the pilot.</b>";
+  }
+
+  ["c-dials", "c-connect", "c-conv", "c-meet", "c-close", "c-acv"].forEach(function (id) {
+    $(id).addEventListener("input", recalc);
+  });
+  recalc();
+})();
+</script>
+
+</body>
+</html>
